@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Offroad 3D Pro — GitHub Pages</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="ui">
+    <div class="top-bar">
+      <div class="panel">
+        <label for="carSelect">Maşın:</label>
+        <select id="carSelect"></select>
+        <span id="modelStatus" class="badge">Procedural + Rig</span>
+      </div>
+      <div class="panel stats">
+        <span id="speedTxt">0 km/s</span>
+        <span id="driftTxt">DRIFT: 0</span>
+        <span id="fpsTxt">60 FPS</span>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="steering-wrap">
+        <div id="steeringWheel" class="steering-wheel" title="Sükanı sürüşdür və ya A/D, Ox düymələri">
+          <div class="wheel-ring"></div>
+          <div class="wheel-spoke spoke-h"></div>
+          <div class="wheel-spoke spoke-v"></div>
+          <div class="wheel-center">4x4</div>
+        </div>
+        <span class="hint">Sükan (A/D və ya sürüşdür)</span>
+      </div>
+
+      <div class="pedals">
+        <button id="driftBtn" class="pedal drift">ROL SÜRÜŞÜ<br><small>Space</small></button>
+        <button id="brakeBtn" class="pedal brake">ƏYLƏC<br><small>S / ↓</small></button>
+        <button id="gasBtn" class="pedal gas">QAZ<br><small>W / ↑</small></button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
